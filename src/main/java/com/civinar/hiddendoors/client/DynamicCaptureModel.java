@@ -55,8 +55,9 @@ public class DynamicCaptureModel implements BakedModel {
         if (manager == null) {
             return null;
         }
-        ModelResourceLocation mrl = BlockModelShaper.stateToModelLocation(state);
-        return manager.getModel(mrl);
+        // Canonical lookup: handles multipart blocks (grass_block, snowy variants,
+        // fences, etc.) whose models are not found by a plain state variant name.
+        return manager.getBlockModelShaper().getBlockModel(state);
     }
 
     @Nullable
