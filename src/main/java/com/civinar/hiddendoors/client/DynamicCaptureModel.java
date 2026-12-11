@@ -122,17 +122,44 @@ public class DynamicCaptureModel implements BakedModel {
 
     @Override
     public boolean useAmbientOcclusion() {
+        // Fallback only; the renderer uses the ModelData-aware overload below.
         return fallback.useAmbientOcclusion();
+    }
+
+    @Override
+    public net.neoforged.neoforge.common.util.TriState useAmbientOcclusion(
+            BlockState state, ModelData data, @Nullable RenderType renderType) {
+        // A captured full cube must render with the same ambient occlusion as the
+        // source block. The door fallback model declares "ambientocclusion": false,
+        // which would otherwise make captured blocks look brighter than the source.
+        ResourceLocation captured = data.get(ModelDataKeys.CAPTURED_BLOCK);
+        BakedModel model = sourceModel(captured);
+        if (model != null) {
+            return model.useAmbientOcclusion() ? net.neoforged.neoforge.common.util.TriState.TRUE
+                    : net.neoforged.neoforge.common.util.TriState.FALSE;
+        }
+        return ((IBakedModelExtension) fallback).useAmbientOcclusion(state, data, renderType);
+    }
+
+    @Override
+    public boolean usesBlockLight() {
+        return true;
+    }
+
+    @Override
+    public net.neoforged.neoforge.client.ChunkRenderTypeSet getRenderTypes(
+            BlockState state, RandomSource rand, ModelData data) {
+        ResourceLocation captured = data.get(ModelDataKeys.CAPTURED_BLOCK);
+        BakedModel model = sourceModel(captured);
+        if (model != null) {
+            return model.getRenderTypes(state, rand, data);
+        }
+        return ((IBakedModelExtension) fallback).getRenderTypes(state, rand, data);
     }
 
     @Override
     public boolean isGui3d() {
         return fallback.isGui3d();
-    }
-
-    @Override
-    public boolean usesBlockLight() {
-        return fallback.usesBlockLight();
     }
 
     @Override
