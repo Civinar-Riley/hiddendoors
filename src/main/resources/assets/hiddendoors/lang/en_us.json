@@ -1,0 +1,13 @@
+{
+  "itemGroup.hiddendoors": "Hidden Doors",
+  "item.hiddendoors.secret_door": "Hidden Door",
+  "item.hiddendoors.secret_trapdoor": "Hidden Trapdoor",
+  "block.hiddendoors.secret_door": "Hidden Door",
+  "block.hiddendoors.secret_trapdoor": "Hidden Trapdoor",
+  "hiddendoors.jade.disguise": "Disguise: %s",
+  "hiddendoors.jade.blank": "No appearance captured",
+  "hiddendoors.tooltip.captured": "Appearance: %s",
+  "hiddendoors.tooltip.blank": "Shift+Right-click a block to capture its appearance",
+  "hiddendoors.config.jade": "Show disguise in Jade",
+  "hiddendoors.config.jade.tooltip": "Show the disguised block in Jade when looking at a placed hidden door/trapdoor"
+}

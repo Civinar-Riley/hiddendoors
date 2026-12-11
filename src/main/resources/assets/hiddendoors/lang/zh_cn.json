@@ -1,0 +1,13 @@
+{
+  "itemGroup.hiddendoors": "隐秘的门",
+  "item.hiddendoors.secret_door": "隐秘的门",
+  "item.hiddendoors.secret_trapdoor": "隐秘的活板门",
+  "block.hiddendoors.secret_door": "隐秘的门",
+  "block.hiddendoors.secret_trapdoor": "隐秘的活板门",
+  "hiddendoors.jade.disguise": "伪装：%s",
+  "hiddendoors.jade.blank": "未捕获外观",
+  "hiddendoors.tooltip.captured": "外观：%s",
+  "hiddendoors.tooltip.blank": "Shift+右键方块以捕获外观",
+  "hiddendoors.config.jade": "在 Jade 中显示伪装方块",
+  "hiddendoors.config.jade.tooltip": "看向已放置的隐秘门/活板门时，在 Jade 信息中显示其伪装的方块"
+}

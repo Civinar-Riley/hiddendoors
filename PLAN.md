@@ -1,6 +1,6 @@
 # 隐秘的门（Hidden Doors）— 模组计划规范
 
-> 状态：设计已确认，待实现。本文是开工前的可执行规范，不代替实现与验证记录。
+> 状态：已实现，Gradle 构建通过（2026-12-11）。进游戏/联机/兼容模组实测尚未进行，见第 5 节。
 
 ## 1. 目标与一句话定义
 
@@ -53,16 +53,15 @@
 
 ## 4. 实现清单（待办）
 
-- [ ] 搭建 NeoForge 1.21.1 MDK 工程（build.gradle / gradle.properties / settings.gradle）
-- [ ] 注册两个物品、两个方块、两个 BlockEntity、数据组件、创造标签页
-- [ ] 实现 Shift+右键捕获与范围校验（完整立方体 + 有碰撞 + 排除名单）
-- [ ] 实现隐藏门/活板门方块类（继承原版门/活板门行为，BlockEntity 存源方块 ID，门只存下半格）
-- [ ] 实现动态 BakedModel：按数据组件/BlockEntity 的方块 ID 取源方块模型贴图，每格完整贴图映射，带缓存与重载清理
-- [ ] 实现物品图标也随数据组件变化
-- [ ] 实现破坏掉落空白物品
-- [ ] 实现两条 1:1 转化配方 + 语言文件 + 标签页
-- [ ] 接入 Jade 可选插件（配置开关、一行伪装信息）并做隔离
-- [ ] 编译验证，记录失败/跳过/未验证项
+- [x] 搭建 NeoForge 1.21.1 工程（ModDevGradle 2.0.141 / NeoForge 21.1.252 / Gradle 8.8）
+- [x] 注册两个物品、两个方块、一个通用 BlockEntity、数据组件、创造标签页
+- [x] 实现 Shift+右键捕获与范围校验（完整立方体 + 有碰撞 + 排除名单）
+- [x] 实现隐藏门/活板门方块类（继承原版门/活板门行为，BlockEntity 存源方块 ID，门只存下半格）
+- [x] 实现动态 BakedModel：按 BlockEntity/物品数据组件的方块 ID 取源方块烘焙模型（复用原版模型，零色差）；已放置方块和手持物品均换贴图
+- [x] 实现破坏掉落空白物品（getCloneItemStack 返回空白）
+- [x] 实现两条 1:1 转化配方（#minecraft:doors / #minecraft:trapdoors）+ 语言文件 + 标签页
+- [x] 接入 Jade 可选插件（@WailaPlugin 隔离加载、Jade 配置开关、一行伪装信息）
+- [x] 编译验证：Gradle `build` 成功，产物 `build/libs/hiddendoors-1.0.0.jar` 已生成
 
 ## 5. 验证计划与边界
 
