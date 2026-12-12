@@ -13,14 +13,23 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 
 import java.util.List;
+import java.util.Set;
 
 /** A blank hidden-door BlockItem. Shift+right-click a block to capture its appearance. */
 public class CaptureItem extends BlockItem {
+    /**
+     * Full cubes whose model is tinted by the environment (biome grass/foliage color).
+     * They are rejected because the captured appearance would need client-side color
+     * forwarding, which this mod intentionally does not provide.
+     */
+    private static final Set<Block> ENVIRONMENT_TINTED = Set.of(Blocks.GRASS_BLOCK);
+
     public CaptureItem(Block block, Properties properties) {
         super(block, properties);
     }
@@ -61,6 +70,9 @@ public class CaptureItem extends BlockItem {
         }
         if (path.contains("barrier") || path.contains("command_block")
                 || path.contains("structure_block") || path.contains("air")) {
+            return false;
+        }
+        if (ENVIRONMENT_TINTED.contains(block)) {
             return false;
         }
         return state.canOcclude();
